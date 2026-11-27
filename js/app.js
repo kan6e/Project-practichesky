@@ -38,9 +38,9 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSkeleton();
 
   setTimeout(() => {
-    renderArticlesList(articles, authors);
     renderAuthorsTable(authors);
     hideSkeleton();
+    applyFilters();
   }, 800);
 
   const articleDetailModal = document.getElementById("article-detail-modal");
@@ -221,25 +221,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("search-input");
   const statusSelect = document.getElementById("status-select");
   const resetBtn = document.querySelector(".btn-reset");
+  const categoryChecks = document.querySelectorAll(".checkbox-item input[type=checkbox]");
+  const viewRadios = document.querySelectorAll(".radio-item input[type=radio]");
+  const gridContainer = document.getElementById("articles-grid");
 
   let currentPage = 1;
   const itemsPerPage = 6;
   let currentFilteredArticles = [...articles];
 
+  function getSelectedCategories() {
+    let selected = [];
+    categoryChecks.forEach((check) => {
+      if (check.checked) {
+        selected.push(check.value);
+      }
+    });
+    return selected;
+  }
+
   function applyFilters() {
     let text = searchInput.value.toLowerCase();
     let status = statusSelect.value;
+    let selectedCats = getSelectedCategories();
 
     currentFilteredArticles = articles.filter((article) => {
       let matchText = article.title.toLowerCase().includes(text);
       let matchStatus = status === "all" || article.status === status;
-      return matchText && matchStatus;
+
+      let matchCategory = true;
+      if (selectedCats.length > 0) {
+        let articleCat = categories.find((c) => c.id === article.categoryId);
+        matchCategory = articleCat && selectedCats.includes(articleCat.slug);
+      }
+
+      return matchText && matchStatus && matchCategory;
     });
 
     currentPage = 1;
     renderPage();
 
-    let isDefault = text === "" && status === "all";
+    let isDefault = text === "" && status === "all" && selectedCats.length === 0;
     resetBtn.disabled = isDefault;
   }
 
@@ -264,10 +285,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   searchInput.addEventListener("input", applyFilters);
   statusSelect.addEventListener("change", applyFilters);
+  categoryChecks.forEach((check) => {
+    check.addEventListener("change", applyFilters);
+  });
+
+  viewRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (radio.value === "list") {
+        gridContainer.classList.add("list-view");
+      } else {
+        gridContainer.classList.remove("list-view");
+      }
+    });
+  });
 
   resetBtn.addEventListener("click", () => {
     searchInput.value = "";
     statusSelect.value = "all";
+    categoryChecks.forEach((check) => check.checked = false);
+    document.getElementById("view-cards").checked = true;
+    gridContainer.classList.remove("list-view");
     applyFilters();
   });
 
@@ -287,6 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const formTitle = document.getElementById("form-title");
   const formEmail = document.getElementById("form-email");
   const formContent = document.getElementById("form-content");
+  const formCategory = document.getElementById("form-category");
 
   function validateField(input, errorId, condition, message) {
     const errorEl = document.getElementById(errorId);
@@ -314,6 +352,33 @@ document.addEventListener("DOMContentLoaded", () => {
     validateField(formContent, "content-error", formContent.value.trim().length >= 20, "Минимум 20 символов");
   });
 
+  function createNewArticle() {
+    let slug = formCategory.value;
+    let foundCat = categories.find((c) => c.slug === slug);
+    let catId = foundCat ? foundCat.id : "cat-1";
+
+    let foundAuthor = authors.find((a) => a.email === formEmail.value);
+    let authorId = foundAuthor ? foundAuthor.id : "auth-1";
+
+    let newId = "art-" + (articles.length + 1);
+    let nowDate = new Date().toISOString();
+
+    let newArticle = {
+      id: newId,
+      title: formTitle.value.trim(),
+      excerpt: formContent.value.trim().substring(0, 100),
+      content: formContent.value.trim(),
+      status: "draft",
+      publishedAt: nowDate,
+      categoryId: catId,
+      authorId: authorId,
+      tags: ["новая"],
+      meta: { views: 0, likes: 0, comments: 0 }
+    };
+
+    articles.push(newArticle);
+  }
+
   if (addForm) {
     addForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -322,9 +387,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const isContentValid = validateField(formContent, "content-error", formContent.value.trim().length >= 20, "Минимум 20 символов");
 
       if (isTitleValid && isEmailValid && isContentValid) {
+        createNewArticle();
         addArticleModal.classList.add("hidden");
         document.body.style.overflow = "";
         addForm.reset();
+        applyFilters();
         showToast("Статья успешно добавлена!", "success");
       }
     });
