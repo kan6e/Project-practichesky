@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Логотип CMS Dashboard" class="header__img-thumbnail" width="50" height="50">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>CMS Dashboard</title>
+    <script src="js/app.js"></script>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Перейти к основному контенту</a>
+
+<header class="header">
+    <div class="header__container">
+        <button class="hamburger" id="hamburger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="header__container-img">
+            <img src="https://i.pinimg.com/736x/ca/73/39/ca7339e8ff0460a79e46ab79315fe302.jpg?nii=t" alt="Логотип CMS Dashboard" class="header__img-thumbnail" width="50" height="50">
+        </div>
+        <nav class="header__container-nav" aria-label="Главная навигация">
+            <ul class="header__nav-menu">
+                <li class="header__menu-descr"><a href="#" class="header__menu-link">Главная</a></li>
+                <li class="header__menu-descr"><a href="#articless" class="header__menu-link">Статьи</a></li>
+                <li class="header__menu-descr"><a href="#authors" class="header__menu-link">Авторы</a></li>
+                <li class="header__menu-descr"><a href="#" class="header__menu-link">Категории</a></li>
+                <li class="header__menu-descr"><a href="#" class="header__menu-link">Настройки</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header__settings">
+            <label for="theme-switcher" class="visually-hidden">Выбор темы</label>
+            <select id="theme-switcher" class="theme-select">
+                <option value="light">Светлая</option>
+                <option value="dark">Темная</option>
+                <option value="corporate">Собственная</option>
+            </select>
+            <label for="accent-picker" class="visually-hidden">Выбор акцентного цвета</label>
+            <input type="color" id="accent-picker" class="accent-picker" value="#2563eb" title="Акцентный цвет">
+        </div>
+
+        <div class="header__container-button dropdown">
+            <button class="header__button-call" id="dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="dropdown-menu">
+                Добавить <span aria-hidden="true">▼</span>
+            </button>
+            <ul class="dropdown-menu" id="dropdown-menu" role="menu" aria-labelledby="dropdown-trigger" hidden>
+                <li role="none"><button role="menuitem" id="open-add-article-modal" class="dropdown-item">Новая статья</button></li>
+                <li role="none"><button role="menuitem" class="dropdown-item">Новая категория</button></li>
+                <li role="none"><button role="menuitem" class="dropdown-item">Новый автор</button></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main class="main" id="main">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main__container">
+        <aside class="main__sidebar" id="sidebar" aria-label="Боковая панель фильтров">
+            <h3 class="sidebar__title">Фильтры</h3>
+            
+            <fieldset class="filter-group">
+                <legend class="filter-label">Поиск</legend>
+                <input type="text" id="search-input" class="filter-input" placeholder="Введите текст..." aria-describedby="search-desc">
+                <span id="search-desc" class="visually-hidden">Введите часть названия статьи для поиска</span>
+            </fieldset>
+
+            <fieldset class="filter-group">
+                <legend class="filter-label">Статус</legend>
+                <label for="status-select" class="visually-hidden">Выберите статус</label>
+                <select id="status-select" class="filter-select">
+                    <option value="all">Все</option>
+                    <option value="published">Опубликовано</option>
+                    <option value="pending">На модерации</option>
+                    <option value="draft">Черновик</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="filter-group">
+                <legend class="filter-label">Категории</legend>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check-tech" value="tech">
+                    <label for="check-tech">Технологии</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check-science" value="science">
+                    <label for="check-science">Наука</label>
+                </div>
+            </fieldset>
+
+            <fieldset class="filter-group">
+                <legend class="filter-label">Вид</legend>
+                <div class="radio-item">
+                    <input type="radio" id="view-cards" name="view" value="cards" checked>
+                    <label for="view-cards">Карточки</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="view-list" name="view" value="list">
+                    <label for="view-list">Список</label>
+                </div>
+            </fieldset>
+
+            <button type="button" class="btn-reset" disabled>Сбросить</button>
+
+            <hr class="sidebar-divider">
+
+            <h3 class="sidebar__title">Помощь</h3>
+            <div class="accordion" id="help-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-trigger" aria-expanded="false" aria-controls="accordion-panel-1" id="accordion-trigger-1">
+                        Как добавить статью?
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel" id="accordion-panel-1" role="region" aria-labelledby="accordion-trigger-1" hidden>
+                        <p class="accordion-content">Нажмите кнопку "Добавить" в шапке сайта и заполните форму.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" aria-expanded="false" aria-controls="accordion-panel-2" id="accordion-trigger-2">
+                        Что такое модерация?
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel" id="accordion-panel-2" role="region" aria-labelledby="accordion-trigger-2" hidden>
+                        <p class="accordion-content">Это процесс проверки статьи редактором перед её публикацией.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="main__content">
+            <h2 class="content__title" id="articless">Последние публикации</h2>
+            
+            <div class="skeleton-loader" id="skeleton-loader" aria-hidden="true">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <div class="empty-state" id="empty-state" hidden>
+                <div class="empty-state-icon" aria-hidden="true">📭</div>
+                <h3 class="empty-state-title">Ничего не найдено</h3>
+                <p class="empty-state-text">Попробуйте изменить параметры фильтрации или сбросить их.</p>
+            </div>
+
+            <div class="content__grid" id="articles-grid" role="list"></div>
+
+            <nav class="pagination" id="pagination" aria-label="Навигация по страницам"></nav>
+        </section>
+    </div>
+
+    <section class="authors-section">
+        <h2 class="content__title" id="authors">Авторы</h2>
+        <div class="table-wrap">
+            <table class="authors-table">
+                <caption>Список авторов и их активность</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Имя</th>
+                        <th scope="col">Роль</th>
+                        <th scope="col">Статус</th>
+                        <th scope="col">Статей</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Имя">Николай Сапегин</td>
+                        <td data-label="Роль">editor</td>
+                        <td data-label="Статус">active</td>
+                        <td data-label="Статей">24</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Имя">Дмитрий Кудрявцев</td>
+                        <td data-label="Роль">author</td>
+                        <td data-label="Статус">active</td>
+                        <td data-label="Статей">31</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer__container">
+        <p class="footer__text">текст не воровать аааааааааааа</p>
+    </div>
+</footer>
+
+<div class="modal-backdrop hidden" id="article-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-title">Заголовок</h3>
+            <button type="button" class="modal-close" aria-label="Закрыть окно">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary modal-close-btn">Закрыть</button>
+            <button type="button" class="btn-primary">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop hidden" id="add-article-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-window">
+        <div class="modal-header">
+            <h3 class="modal-title" id="add-modal-title">Добавить новую статью</h3>
+            <button type="button" class="modal-close" aria-label="Закрыть окно">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="add-article-form" novalidate>
+                <div class="form-group">
+                    <label for="form-title" class="form-label">Заголовок <span aria-hidden="true" class="required-mark">*</span></label>
+                    <input type="text" id="form-title" name="title" class="form-input" required minlength="5" aria-required="true" aria-describedby="title-error">
+                    <span class="form-error" id="title-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="form-email" class="form-label">Email автора <span aria-hidden="true" class="required-mark">*</span></label>
+                    <input type="email" id="form-email" name="email" class="form-input" required aria-required="true" aria-describedby="email-error">
+                    <span class="form-error" id="email-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="form-content" class="form-label">Содержание <span aria-hidden="true" class="required-mark">*</span></label>
+                    <textarea id="form-content" name="content" class="form-textarea" rows="4" required minlength="20" aria-required="true" aria-describedby="content-error"></textarea>
+                    <span class="form-error" id="content-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="form-category" class="form-label">Категория</label>
+                    <select id="form-category" name="category" class="form-select">
+                        <option value="tech">Технологии</option>
+                        <option value="science">Наука</option>
+                        <option value="sport">Спорт</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary modal-close-btn">Отмена</button>
+            <button type="submit" form="add-article-form" class="btn-primary">Опубликовать</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/data.js" defer></script>
+<script src="js/render.js" defer></script>
+</body>
+</html>
